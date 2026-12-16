@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "21233200721a406fc3bec45ca1a42e6d0973fd1c53a6362734a93d94fe38db29",
       "source": {
-        "revision": "8d169ec7b1b28320b8d75a0ba6ccaea655246ec8",
+        "revision": "f0213f20a466d0aebe4dc340bb377cf647c245df",
         "path": "README.md",
-        "sha256": "7969f9401c364334756fb9d1c0196acdab8bd56280de4d541015687ebe4e13d2",
+        "sha256": "96f9496a835a1e27792a011b6c017edab4902bc7f4f20ec7c2f1f4739299c648",
         "authors": [
           "Paul Erdős"
         ],
@@ -26,12 +26,12 @@
       },
       "reading": {
         "en": {
-          "statement": "For every fixed positive integer $r$, do there exist constants $C_r>0$ and $N_r$ such that every admissible $A\\subseteq\\{1,\\ldots,n\\}$ with $n\\ge N_r$ satisfies\n\n$$\n|A|\\le \\pi(n)+C_r n^{(r+1)/(2r)}.\n$$",
+          "statement": "For each fixed positive integer $r$, do there exist a real constant $C_r>0$ and an integer threshold $N_r$ such that every admissible $A\\subseteq\\{1,\\ldots,n\\}$ with $n\\ge N_r$ satisfies the following bound?\n\n$$\n|A|\\le \\pi(n)+C_r n^{(r+1)/(2r)}\n$$",
           "title": "Erdős’s bound for distinct products of a fixed number of elements",
           "value": "The proposition fixes the exponent and allows the constant and threshold to depend on the number of factors."
         },
         "zh": {
-          "statement": "对每个固定的正整数 $r$，是否存在常数 $C_r>0$ 和 $N_r$，使得当 $n\\ge N_r$ 时，每个符合假设的 $A\\subseteq\\{1,\\ldots,n\\}$ 都满足下式？\n\n$$\n|A|\\le \\pi(n)+C_r n^{(r+1)/(2r)}.\n$$",
+          "statement": "对每个固定的正整数 $r$，是否存在实常数 $C_r>0$ 和整数阈值 $N_r$，使得当 $n\\ge N_r$ 时，每个符合假设的 $A\\subseteq\\{1,\\ldots,n\\}$ 都满足下式？\n\n$$\n|A|\\le \\pi(n)+C_r n^{(r+1)/(2r)}\n$$",
           "title": "埃尔德什关于固定项数乘积互异的大小上界猜想",
           "value": "命题固定了误差项的指数，并允许常数和起始阈值依赖乘积的项数。"
         }
