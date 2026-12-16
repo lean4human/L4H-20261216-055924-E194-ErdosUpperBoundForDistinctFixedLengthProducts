@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "21233200721a406fc3bec45ca1a42e6d0973fd1c53a6362734a93d94fe38db29",
-      "source": {
-        "revision": "f0213f20a466d0aebe4dc340bb377cf647c245df",
-        "path": "README.md",
-        "sha256": "96f9496a835a1e27792a011b6c017edab4902bc7f4f20ec7c2f1f4739299c648",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Paul Erdős, Problems and results on combinatorial number theory, 1973, section 10, printed page 131, equation (10.3).",
-        "prior_credit": "Paul Erdős posed the bound and recorded the case of products of two elements. The exact-size subset convention and the stated exponent follow the second question in Erdős Problems 425."
-      },
       "reading": {
         "en": {
           "statement": "For each fixed positive integer $r$, do there exist a real constant $C_r>0$ and an integer threshold $N_r$ such that every admissible $A\\subseteq\\{1,\\ldots,n\\}$ with $n\\ge N_r$ satisfies the following bound?\n\n$$\n|A|\\le \\pi(n)+C_r n^{(r+1)/(2r)}\n$$",
@@ -35,7 +23,43 @@
           "title": "埃尔德什关于固定项数乘积互异的大小上界猜想",
           "value": "命题固定了误差项的指数，并允许常数和起始阈值依赖乘积的项数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "长度一由基数至多为区间上界直接满足。长度二已有更强的带对数上界。较小的 n 由最终量词处理。",
+        "correspondence": {
+          "conclusion": "所有充分大的区间均满足素数计数加幂次误差的基数上界。对数分母属于邻近的二因子结果与精确渐近问。",
+          "correspondence": "对有限区间的最大基数给上界，与逐个约束所有合格有限集等价。放大正常数可把最终弱不等式变为严格不等式。",
+          "definitions": "Bloom 第 425 题第二问用严格递增的因子表述乘积互异，和恰含固定个数的有限子集一一对应。",
+          "hypotheses": "长度为正整数，候选为自然数闭区间内的有限集，每个恰定长度的子集对应一个乘积，乘积映射单射。",
+          "reviewer": "site-review-H389_NvD4pbCFUJ6o95m7hIHNAr5O5E9I5gJcI6kMbw",
+          "scope": "固定目标对应 Bloom 第 425 题第二问。二因子精确渐近式及实数二因子乘积间隔是各有定位的独立提问。",
+          "source_statement": "埃尔德什 1973 年第 10 节印刷第 131 页用 “Perhaps in this case” 提出式（10.3）中的单向上界，下一句写明他能证明的二因子情形。"
+        },
+        "dependencies": "固定文件导入 Mathlib，并注明改编自 FormalConjectures 固定提交的第 425 题。静态对应核对以实际冻结 Lean 为准，准入由题仓 CI 验收。",
+        "domains": "长度、区间端点和集合元素取自然数，集合与其子集均有限。乘积取自然数，常数、指数和最终比较取实数。",
+        "evidence": {
+          "audit_sha256": "beff6a10c4c4ca73093694c54d9c000758bd47adfb33bf333ae9d6d9b6df8d20",
+          "owner_pull_request": 1,
+          "proposal_sha256": "87f7f9d287d18e47e307fa9044c878a18774120aaf4d304bd31684bf4b252f11"
+        },
+        "nonvacuity": "区间内的素数集对每个长度都合格，故素数计数确实是可达到的基线。对大于一的长度，误差幂次严格小于一。",
+        "preparer": "site-publication-f0213f20a466d0aebe4dc340bb377cf647c245df",
+        "reviewer": "site-review-H389_NvD4pbCFUJ6o95m7hIHNAr5O5E9I5gJcI6kMbw",
+        "source_sha256": "96f9496a835a1e27792a011b6c017edab4902bc7f4f20ec7c2f1f4739299c648",
+        "target_digest": "21233200721a406fc3bec45ca1a42e6d0973fd1c53a6362734a93d94fe38db29"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Paul Erdős, Problems and results on combinatorial number theory, 1973, section 10, printed page 131, equation (10.3).",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the bound and recorded the case of products of two elements. The exact-size subset convention and the stated exponent follow the second question in Erdős Problems 425.",
+        "revision": "f0213f20a466d0aebe4dc340bb377cf647c245df",
+        "sha256": "96f9496a835a1e27792a011b6c017edab4902bc7f4f20ec7c2f1f4739299c648"
+      },
+      "state": "ready",
+      "target_digest": "21233200721a406fc3bec45ca1a42e6d0973fd1c53a6362734a93d94fe38db29"
     }
   }
 }
