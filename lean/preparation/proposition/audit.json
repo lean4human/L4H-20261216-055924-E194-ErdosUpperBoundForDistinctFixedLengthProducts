@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "长度为一时每个集合都合格，取常数一即可由基数至多为 n 得到上界。长度为零由正性条件排除。",
+      "clause": "positive-length",
+      "conclusion": "每个固定正长度各自满足同一形状的渐近上界，指数随该长度取值。",
+      "definitions": "自然数长度的正性由 `1 ≤ r` 表达，正是两种语言题面中的正整数。",
+      "dependencies": "该条只使用 Lean 自然数的顺序和全称量化，分母正性也由这里的长度条件保证。",
+      "hypotheses": "长度条件在选取常数之前生效，适用于该长度的全部候选集。",
+      "nonvacuity": "每一固定长度在足够大的区间都有可构造的合格集，例如该区间内全体素数。",
+      "quantifiers": "先对每个自然数长度分别陈述上界，再在该长度之内选择见证。",
+      "scope_and_credit": "1973 年式（10.3）提出一般长度。原文记下二因子已有结果，1969 年印刷第 78 页末段另点明大于二的研究范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "可将起始阈值再升至一，结论仍是同一个最终命题。严格上界也可通过增大常数得到。",
+      "clause": "eventual-uniform-bound",
+      "conclusion": "同一个固定长度的常数同时控制所有足够大区间，以及各区间内的每个合格集合。",
+      "definitions": "自然数的 `atTop` 最终量词表示从某个自然数阈值开始恒成立，和正文的整数阈值等价。",
+      "dependencies": "此处用 Mathlib 自然数的最终滤子解释阈值，采用标准大 O 中对固定参数的量化。",
+      "hypotheses": "常数取正实数，足够大的 n 仍须满足关于有限集合及其乘积的两个前提。",
+      "nonvacuity": "由于常数和阈值先于逐个考察 n 及 A，无法为个别大集合临时改选常数或阈值。",
+      "quantifiers": "先固定 r，再选择一个正常数和一个阈值，随后遍历阈值以上的全部 n 和各 n 的全部合格 A。",
+      "scope_and_credit": "Bloom 的第 425 题第二问用大 O 表述。冻结稿和 Lean 将固定长度下的常数依赖及充分大条件写明。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "端点一和 n 均可取。原书实参数 x 可按下取整处理，正指数下增大 x 保持右端单调。",
+      "clause": "integer-domain",
+      "conclusion": "点态上界约束区间内每个合格集，因此也约束有限族中的最大基数。",
+      "definitions": "`Finset.Icc 1 n` 含从一到 n 的所有自然数，`Finset ℕ` 为无重复的有限集。",
+      "dependencies": "此处只依赖 Mathlib 的有限集与自然数闭区间，不需要另定义极值函数。",
+      "hypotheses": "集合包含关系给出每个元素的正性及上界，乘积单射性是单独的假设。",
+      "nonvacuity": "对 n 至少为二时，区间就包括素数二，因而存在非空的合格集合。",
+      "quantifiers": "在每个达到阈值的自然数 n 上，对所有包含在闭整数区间内的有限集 A 检查结论。",
+      "scope_and_credit": "1973 年印刷第 131 页式（10.3）前直接写含端点的整数序列。实数乘积间隔问题另列在该页后段。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 A 的基数小于 r 时没有这样的比较对象，恰含 r 个元素时只有一个可比较的子集。",
+      "clause": "distinct-products",
+      "conclusion": "用乘积相等推出两子集一致，与不同子集的乘积必不同逻辑等价。",
+      "definitions": "每个有限子集内的元素各出现一次。等乘积推出子集相等，正是乘积映射单射。",
+      "dependencies": "实际目标使用自身的 `RProductsDistinct` 定义、有限集基数和自然数乘积。",
+      "hypotheses": "只要求两集合都含于 A 且基数都等于 r。两个子集可以共享元素。",
+      "nonvacuity": "取足够多素数时存在许多不同子集，素因数唯一分解保证它们的乘积两两不同。",
+      "quantifiers": "任取 A 的两个恰含 r 元素的子集，并对这些子集的每一对比较乘积。",
+      "scope_and_credit": "取不同因子且固定项数，以 Bloom 第 425 题第二问的严格递增式为准。1969 年印刷第 78 页末至 79 页首分开讨论确切项数、至多项数和重复因子。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 n 本身是素数，计数包含 n，符合闭区间。最终量词允许任何更高的起始阈值。",
+      "clause": "prime-counting",
+      "conclusion": "结论的主项保留原文的 π(n)，有限集基数和计数值均转换到实数。",
+      "definitions": "`Nat.primeCounting n` 计入所有小于或等于 n 的素数，随后嵌入实数进行比较。",
+      "dependencies": "采用 Mathlib 已有的素数计数定义及其自然数到实数的标准嵌入。",
+      "hypotheses": "素数计数依区间的右端点求值，无需假设候选集合包含其中的任何素数。",
+      "nonvacuity": "在同一闭区间取所有素数满足假设，正好实现素数计数所给的主项。",
+      "quantifiers": "每个自然数端点 n 对应一个相同的素数计数值，供该区间的所有集合使用。",
+      "scope_and_credit": "1973 年式（10.3）与 Bloom 第 425 题第二问均采用素数计数作为上界主项。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "取 r 等于二时指数是四分之三。已知二因子估计还含对数分母，因而给出此处二因子上界。",
+      "clause": "upper-bound",
+      "conclusion": "式（10.3）只提出上界，误差项为幂次乘常数，式中没有对数因子。严格和非严格比较在增大常数后等价。",
+      "definitions": "实指数为二分之一乘一加 r 的倒数，化简即为分子 r 加一、分母二乘 r。",
+      "dependencies": "Lean 在加法、除法和幂运算之前把长度与区间端点嵌入实数，表达式保留实指数。",
+      "hypotheses": "基数不等式以整数集合的恰 r 元子集乘积单射为条件，长度正性确保指数分母非零。",
+      "nonvacuity": "对任何固定的 r 大于一，误差项的幂次小于一，最终上界比只用集合基数至多为 n 更强。",
+      "quantifiers": "这个不等式在选择固定长度的常数后，覆盖所有足够大的区间和全部合格集合。",
+      "scope_and_credit": "1973 年印刷第 131 页式（10.3）确定上界方向与指数。同页式（10.2）和 1977 年印刷第 67 页式（2）提出另一项带对数的二因子精确渐近式。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "87f7f9d287d18e47e307fa9044c878a18774120aaf4d304bd31684bf4b252f11",
+  "repository": "lean4human/L4H-20261216-055924-E194-ErdosUpperBoundForDistinctFixedLengthProducts",
+  "reviewer_operation": "site-review-H389_NvD4pbCFUJ6o95m7hIHNAr5O5E9I5gJcI6kMbw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "逐字核对 1973 年第 10 节印刷第 131 页的扫描页。式（10.3）前写 “Perhaps in this case”，式为 max k < π(x) + c x^(½(1+1/r))，后写 “but I could prove this only for r = 2.” 这是单向上界提问。指数等于 (r+1)/(2r)，式中无对数因子。原式把 c 写在固定 r 的讨论中，Bloom 第二问的大 O 和冻结命题均按固定 r 取常数。素数计数及整数区间对实参数 x 可下取整。原始引文的 original-conjecture、作者、sourceYear 1973、PDF 第 15 页与印刷第 131 页一致。管理登记的 conjecture 反映原文措辞，open-question 对应原版的完整目标。https://users.renyi.hu/~p_erdos/1973-21.pdf#page=15\n\n1969 年 PDF 第 2–3 页、印刷第 78–79 页中，第 78 页式（4）给出带对数的二因子估计。第 78 页末段接第 79 页首段讨论确切 r 项、至多 r 项和是否允许重复。该管理引文的普通背景角色覆盖这些定位。https://users.renyi.hu/~p_erdos/1969-14.pdf#page=2\n\nBloom 第 425 题标题下陈述的第二问明写 a₁ < ⋯ < aᵣ 及同一幂指数，支持现稿的恰 r 元子集约定。索引为普通背景引文。其 Comments 段转述二因子估计并讨论 Alexander 的实数构造，所引 [Er80] 与 [ErGr80, p.84] 的构造针对实数乘积间隔问题。这些证据分别涉及本题的二因子特例或独立的实数子问，当前管理回读的三条引文无覆盖通用上界的书面解答。https://www.erdosproblems.com/425\n\n固定 1977 年 PDF 的 SHA-256 为 8fc7f48707af5c2536e792226c9e14505fc05cd46078e0c6e05a00810f8229ea。PDF 第 25 页即印刷第 67 页，第 9 节的式（2）紧跟 “Probably there is a c so that”，问整数二因子的带对数渐近常数。同段随后引入实数和乘积差至少为一，问 “Does (1) remain true?” 并提到 k(n)=o(n)。这两个提问分别针对整数的精确渐近式和实数的间隔极值。1977 年原件用于核对边界，1973 年式（10.3）是本题的原始引文。https://users.renyi.hu/~p_erdos/1977-27.pdf#page=25\n\nrevision 3 管理回读与冻结原稿逐字比对了中文题名、题面、假设、来源，以及相应四项英文和双语价值说明。KaTeX 0.19.1 严格解析了全部 21 个公式片段，两份展示公式相同。实际 Lean 字节与管理回读和原编号请求相同，SHA-256 等于审核坐标的目标摘要。数论与组合数学分别对应素数及整数乘积，以及集合大小的极值约束。论文、猜想和埃尔德什问题三个标签分别对应出处、原版命题形式与归属。",
+  "source_digest": "96f9496a835a1e27792a011b6c017edab4902bc7f4f20ec7c2f1f4739299c648",
+  "target_id": "proposition"
+}
