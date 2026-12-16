@@ -1,3 +1,23 @@
+# Erdős’s bound for distinct products of a fixed number of elements
+
+## Original statement
+
+For every fixed positive integer $r$, do there exist constants $C_r>0$ and $N_r$ such that every admissible $A\subseteq\{1,\ldots,n\}$ with $n\ge N_r$ satisfies
+
+$$
+|A|\le \pi(n)+C_r n^{(r+1)/(2r)}.
+$$
+
+## Source or original work
+
+Paul Erdős, Problems and results on combinatorial number theory, 1973, section 10, printed page 131, equation (10.3).
+
+## Definitions and assumptions
+
+A set $A$ is admissible if any two different $r$-element subsets of $A$ have different products. The two subsets may share elements. Here $\pi(n)$ counts primes at most $n$.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
