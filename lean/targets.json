@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-055924-E194-ErdosUpperBoundForDistinctFixedLengthProducts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "21233200721a406fc3bec45ca1a42e6d0973fd1c53a6362734a93d94fe38db29",
+      "source": {
+        "revision": "8d169ec7b1b28320b8d75a0ba6ccaea655246ec8",
+        "path": "README.md",
+        "sha256": "7969f9401c364334756fb9d1c0196acdab8bd56280de4d541015687ebe4e13d2",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Paul Erdős, Problems and results on combinatorial number theory, 1973, section 10, printed page 131, equation (10.3).",
+        "prior_credit": "Paul Erdős posed the bound and recorded the case of products of two elements. The exact-size subset convention and the stated exponent follow the second question in Erdős Problems 425."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every fixed positive integer $r$, do there exist constants $C_r>0$ and $N_r$ such that every admissible $A\\subseteq\\{1,\\ldots,n\\}$ with $n\\ge N_r$ satisfies\n\n$$\n|A|\\le \\pi(n)+C_r n^{(r+1)/(2r)}.\n$$",
+          "title": "Erdős’s bound for distinct products of a fixed number of elements",
+          "value": "The proposition fixes the exponent and allows the constant and threshold to depend on the number of factors."
+        },
+        "zh": {
+          "statement": "对每个固定的正整数 $r$，是否存在常数 $C_r>0$ 和 $N_r$，使得当 $n\\ge N_r$ 时，每个符合假设的 $A\\subseteq\\{1,\\ldots,n\\}$ 都满足下式？\n\n$$\n|A|\\le \\pi(n)+C_r n^{(r+1)/(2r)}.\n$$",
+          "title": "埃尔德什关于固定项数乘积互异的大小上界猜想",
+          "value": "命题固定了误差项的指数，并允许常数和起始阈值依赖乘积的项数。"
+        }
+      }
+    }
+  }
 }
